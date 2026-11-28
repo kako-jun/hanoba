@@ -70,7 +70,7 @@ export default function ImagePicker({ onSelect, remaining = 4, compact = false }
           type="button"
           onClick={() => cameraInputRef.current?.click()}
           disabled={remaining <= 0}
-          className="flex items-center justify-center gap-2 rounded-2xl bg-ha-green px-6 py-3 font-semibold text-ha-white transition-colors hover:brightness-110 disabled:opacity-40"
+          className="flex items-center justify-center gap-2 rounded-2xl bg-ha-green px-6 py-3 font-semibold text-ha-base transition-colors hover:brightness-110 disabled:opacity-40"
         >
           <Icon name="camera" className="h-5 w-5" />
           {t("picker.shoot")}
@@ -133,7 +133,7 @@ export default function ImagePicker({ onSelect, remaining = 4, compact = false }
               type="button"
               onClick={() => cameraInputRef.current?.click()}
               disabled={remaining <= 0}
-              className="flex items-center justify-center gap-2 rounded-2xl bg-ha-green px-5 py-3 font-semibold text-ha-white transition-colors hover:brightness-110 disabled:opacity-40"
+              className="flex items-center justify-center gap-2 rounded-2xl bg-ha-green px-5 py-3 font-semibold text-ha-base transition-colors hover:brightness-110 disabled:opacity-40"
             >
               <Icon name="camera" className="h-5 w-5" />
               {t("picker.shoot")}

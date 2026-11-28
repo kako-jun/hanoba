@@ -124,7 +124,7 @@ export default function UserProfile({ lang = DEFAULT_LOCALE }: { lang?: Locale }
           <p className="text-ha-ink/70">{t("profile.notFound")}</p>
           <a
             href="/discover"
-            className="rounded-full bg-ha-green text-ha-white px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all"
+            className="rounded-full bg-ha-green text-ha-base px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all"
           >
             {t("profile.toDiscover")}
           </a>
@@ -214,7 +214,7 @@ export default function UserProfile({ lang = DEFAULT_LOCALE }: { lang?: Locale }
           <button
             type="button"
             onClick={() => typeof pubkey === "string" && void load(pubkey)}
-            className="rounded-full bg-ha-green text-ha-white px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all"
+            className="rounded-full bg-ha-green text-ha-base px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all"
           >
             {t("common.retry")}
           </button>

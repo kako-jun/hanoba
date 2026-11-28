@@ -190,7 +190,7 @@ export default function MyGrid({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
           <button
             type="button"
             onClick={() => void load()}
-            className="rounded-full bg-ha-green text-ha-white px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all"
+            className="rounded-full bg-ha-green text-ha-base px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all"
           >
             {t("common.retry")}
           </button>
@@ -203,7 +203,7 @@ export default function MyGrid({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
             <p className="text-ha-ink/70">{t("my.empty")}</p>
             <a
               href="/compose"
-              className="rounded-full bg-ha-green text-ha-white px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all"
+              className="rounded-full bg-ha-green text-ha-base px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all"
             >
               {t("my.firstPost")}
             </a>
@@ -243,7 +243,7 @@ export default function MyGrid({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
                       type="button"
                       onClick={() => setEditingId(post.id)}
                       aria-label={t("my.edit.aria")}
-                      className="absolute top-1.5 right-11 grid place-items-center w-8 h-8 rounded-full bg-black/45 backdrop-blur-md text-ha-white opacity-70 hover:opacity-100 hover:bg-ha-green transition"
+                      className="absolute top-1.5 right-11 grid place-items-center w-8 h-8 rounded-full bg-black/45 backdrop-blur-md text-ha-white opacity-70 hover:opacity-100 hover:bg-ha-green hover:text-ha-base transition"
                     >
                       <Icon name="writing" className="w-4 h-4" />
                     </button>
@@ -251,7 +251,7 @@ export default function MyGrid({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
                       type="button"
                       onClick={() => setConfirmId(post.id)}
                       aria-label={t("my.delete.aria")}
-                      className="absolute top-1.5 right-1.5 grid place-items-center w-8 h-8 rounded-full bg-black/45 backdrop-blur-md text-ha-white opacity-70 hover:opacity-100 hover:bg-ha-pink transition"
+                      className="absolute top-1.5 right-1.5 grid place-items-center w-8 h-8 rounded-full bg-black/45 backdrop-blur-md text-ha-white opacity-70 hover:opacity-100 hover:bg-ha-pink hover:text-ha-base transition"
                     >
                       <Icon name="trash" className="w-4 h-4" />
                     </button>
@@ -270,7 +270,7 @@ export default function MyGrid({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
                       <button
                         type="button"
                         onClick={() => void onDelete(post)}
-                        className="rounded-full bg-ha-pink text-ha-white px-3 py-1 text-xs font-semibold hover:brightness-110 transition"
+                        className="rounded-full bg-ha-pink text-ha-base px-3 py-1 text-xs font-semibold hover:brightness-110 transition"
                       >
                         {t("my.delete.confirm.yes")}
                       </button>

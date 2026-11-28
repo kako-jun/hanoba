@@ -50,14 +50,14 @@ export default function VarietyFilter({ tags, onChange }: Props) {
             return (
               <span
                 key={tag}
-                className="inline-flex h-9 items-center gap-1 rounded-full bg-ha-green px-3 text-sm font-medium text-ha-white"
+                className="inline-flex h-9 items-center gap-1 rounded-full bg-ha-green px-3 text-sm font-medium text-ha-base"
               >
                 #{shown}
                 <button
                   type="button"
                   aria-label={t("filter.remove.aria", { tag: shown })}
                   onClick={() => remove(tag)}
-                  className="-mr-1 inline-flex h-5 w-5 items-center justify-center rounded-full text-ha-white/80 hover:text-ha-white"
+                  className="-mr-1 inline-flex h-5 w-5 items-center justify-center rounded-full text-ha-base/70 hover:text-ha-base"
                 >
                   <Icon name="close" className="h-3.5 w-3.5" />
                 </button>

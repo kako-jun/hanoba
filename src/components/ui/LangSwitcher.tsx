@@ -26,7 +26,7 @@ export default function LangSwitcher() {
 
   // アクティブ＝塗りの緑、非アクティブ＝控えめなリンク（押すと切替）。
   const base = "px-2.5 py-1 rounded-full leading-none font-semibold transition-colors";
-  const active = "bg-ha-green text-ha-white";
+  const active = "bg-ha-green text-ha-base";
   const idle = "text-ha-green-deep/70 hover:text-ha-green-deep";
 
   return (

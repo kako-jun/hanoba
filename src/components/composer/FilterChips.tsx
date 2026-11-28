@@ -47,7 +47,7 @@ export default function FilterChips({ selected, onChange }: FilterChipsProps) {
         onClick={() => onChange([])}
         aria-pressed={selected.length === 0}
         className={`${chipClass} ${
-          selected.length === 0 ? "bg-ha-green text-ha-white" : "glass text-ha-ink hover:border-ha-green/50"
+          selected.length === 0 ? "bg-ha-green text-ha-base" : "glass text-ha-ink hover:border-ha-green/50"
         }`}
       >
         <span className="inline-block h-3 w-3 shrink-0 rounded-full border border-white/25 bg-white/10" aria-hidden="true" />

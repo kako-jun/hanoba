@@ -25,7 +25,7 @@ export default function LoadMoreButton({
         onClick={onClick}
         disabled={loading}
         aria-busy={loading}
-        className="rounded-full bg-ha-green text-ha-white px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all disabled:opacity-60 disabled:cursor-progress"
+        className="rounded-full bg-ha-green text-ha-base px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all disabled:opacity-60 disabled:cursor-progress"
       >
         {loading ? t("feed.loadingMore") : t("feed.loadMore")}
       </button>

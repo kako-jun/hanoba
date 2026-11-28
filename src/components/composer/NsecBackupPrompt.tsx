@@ -98,7 +98,7 @@ export default function NsecBackupPrompt({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full bg-ha-green text-ha-white px-5 py-2 text-sm font-semibold hover:brightness-110 transition"
+            className="rounded-full bg-ha-green text-ha-base px-5 py-2 text-sm font-semibold hover:brightness-110 transition"
           >
             {t("compose.nsecPrompt.saved")}
           </button>

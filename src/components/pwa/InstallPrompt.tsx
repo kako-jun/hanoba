@@ -160,7 +160,7 @@ export default function InstallPrompt({ lang = DEFAULT_LOCALE }: { lang?: Locale
               <button
                 type="button"
                 onClick={install}
-                className="rounded-full bg-ha-green text-ha-white px-4 py-1.5 text-sm font-semibold hover:brightness-110 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-ha-green"
+                className="rounded-full bg-ha-green text-ha-base px-4 py-1.5 text-sm font-semibold hover:brightness-110 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-ha-green"
               >
                 {t("install.add")}
               </button>

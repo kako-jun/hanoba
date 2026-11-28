@@ -274,7 +274,7 @@ export default function PostCard({
                     setPhotoIndex((i) => prevPhotoIndex(i, photoCount));
                   }}
                   aria-label={t("detail.photo.prev")}
-                  className="absolute left-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-ha-white opacity-0 backdrop-blur-md transition-all hover:bg-ha-green focus:outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ha-green group-hover/photo:opacity-100 group-focus-within/photo:opacity-100"
+                  className="absolute left-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-ha-white opacity-0 backdrop-blur-md transition-all hover:bg-ha-green hover:text-ha-base focus:outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ha-green group-hover/photo:opacity-100 group-focus-within/photo:opacity-100"
                 >
                   <Icon name="chevron" className="h-5 w-5 rotate-90" />
                 </button>
@@ -285,7 +285,7 @@ export default function PostCard({
                     setPhotoIndex((i) => nextPhotoIndex(i, photoCount));
                   }}
                   aria-label={t("detail.photo.next")}
-                  className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-ha-white opacity-0 backdrop-blur-md transition-all hover:bg-ha-green focus:outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ha-green group-hover/photo:opacity-100 group-focus-within/photo:opacity-100"
+                  className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-ha-white opacity-0 backdrop-blur-md transition-all hover:bg-ha-green hover:text-ha-base focus:outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ha-green group-hover/photo:opacity-100 group-focus-within/photo:opacity-100"
                 >
                   <Icon name="chevron" className="h-5 w-5 -rotate-90" />
                 </button>
@@ -439,7 +439,7 @@ export default function PostCard({
                         e.stopPropagation();
                         onSelectHashtag(tag);
                       }}
-                      className="block max-w-full truncate rounded-full bg-ha-green-soft text-ha-green-deep px-3 py-1 text-sm font-medium hover:bg-ha-green hover:text-ha-white transition-colors"
+                      className="block max-w-full truncate rounded-full bg-ha-green-soft text-ha-green-deep px-3 py-1 text-sm font-medium hover:bg-ha-green hover:text-ha-base transition-colors"
                     >
                       {/* 表示だけ閲覧言語に訳す（カテゴリ/属＝#460）。実タグ（key・onSelectHashtag）は ja 正準で不変。 */}
                       #{fudaIndex ? localizeHashtag(tag, locale, fudaIndex.hashtagLoc) : tag}

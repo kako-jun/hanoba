@@ -135,7 +135,7 @@ export default function AccountName({ onChange, promptLabel, bare = false }: Pro
           <button
             type="submit"
             disabled={importing}
-            className="rounded-full bg-ha-green text-ha-white px-4 py-2 text-sm font-semibold hover:brightness-110 disabled:opacity-50 transition"
+            className="rounded-full bg-ha-green text-ha-base px-4 py-2 text-sm font-semibold hover:brightness-110 disabled:opacity-50 transition"
           >
             {importing ? t("account.name.import.submitting") : t("account.name.import.submit")}
           </button>
@@ -173,7 +173,7 @@ export default function AccountName({ onChange, promptLabel, bare = false }: Pro
           </div>
           <button
             type="submit"
-            className="shrink-0 rounded-full bg-ha-green text-ha-white px-4 py-2 text-sm font-semibold hover:brightness-110 transition"
+            className="shrink-0 rounded-full bg-ha-green text-ha-base px-4 py-2 text-sm font-semibold hover:brightness-110 transition"
           >
             {t("account.name.edit.save")}
           </button>

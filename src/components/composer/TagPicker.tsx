@@ -83,7 +83,7 @@ function Chip({ label, onClick, sizeClass = "text-sm", context, sci, active = fa
   active?: boolean;
 }) {
   // 学名は補助情報なので 1 行に収め、長い学名は省略する（和名を押し出さない・#200）。
-  const subClass = `text-[10px] ${active ? "text-ha-white/70" : "text-ha-ink/40"}`;
+  const subClass = `text-[10px] ${active ? "text-ha-base/70" : "text-ha-ink/55"}`;
   return (
     <button
       type="button"
@@ -91,7 +91,7 @@ function Chip({ label, onClick, sizeClass = "text-sm", context, sci, active = fa
       aria-pressed={active}
       className={`inline-flex max-w-full items-baseline rounded-full px-3 py-1 ${sizeClass} transition-colors ${
         active
-          ? "border border-ha-green bg-ha-green text-ha-white"
+          ? "border border-ha-green bg-ha-green text-ha-base"
           : "glass text-ha-ink hover:border-ha-green/50 hover:text-ha-green-deep"
       }`}
     >
@@ -113,7 +113,7 @@ function Chip({ label, onClick, sizeClass = "text-sm", context, sci, active = fa
 function ChipGroup({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="text-xs text-ha-ink/45">{label}</span>
+      <span className="text-xs text-ha-ink/60">{label}</span>
       <div className="flex flex-wrap gap-1.5">{children}</div>
     </div>
   );
@@ -455,7 +455,7 @@ export default function TagPicker({ popular, caption, onPick, onRemove, mode = "
             href={REQUEST_TAG_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="self-start text-xs text-ha-ink/45 underline decoration-dotted underline-offset-2 hover:text-ha-green-deep transition-colors"
+            className="self-start text-xs text-ha-ink/60 underline decoration-dotted underline-offset-2 hover:text-ha-green-deep transition-colors"
           >
             {t("tag.request")}
           </a>
@@ -504,13 +504,13 @@ export default function TagPicker({ popular, caption, onPick, onRemove, mode = "
             // ── 検索結果（属→階層へ・品種→その葉だけ挿入・freeform→そのまま） ──
             <div className="flex flex-col gap-1.5">
               {loadingCatalog && catalog === null && (
-                <span className="text-xs text-ha-ink/45">{t("tag.dict.loading")}</span>
+                <span className="text-xs text-ha-ink/60">{t("tag.dict.loading")}</span>
               )}
               {catalogError && (
                 <span className="text-xs text-ha-pink">{t("tag.dict.error")}</span>
               )}
               {hits.length === 0 && !showFreeform && !loadingCatalog && (
-                <span className="text-xs text-ha-ink/45">{t("tag.noResults")}</span>
+                <span className="text-xs text-ha-ink/60">{t("tag.noResults")}</span>
               )}
               <div className="flex flex-wrap gap-1.5">
                 {hits.map((h) =>
@@ -525,7 +525,7 @@ export default function TagPicker({ popular, caption, onPick, onRemove, mode = "
                       className={drillChipClass}
                     >
                       {pickLoc(h.name, h.categoryLoc, locale)}
-                      <span className="ml-1 text-[10px] text-ha-ink/40">{t("tag.category.label")}</span>
+                      <span className="ml-1 text-[10px] text-ha-ink/55">{t("tag.category.label")}</span>
                       <span aria-hidden className="ml-1 text-ha-ink/40">›</span>
                     </button>
                   ) : h.kind === "genus" ? (
@@ -536,12 +536,12 @@ export default function TagPicker({ popular, caption, onPick, onRemove, mode = "
                       aria-pressed={has(h.name)}
                       className={`rounded-full px-3 py-1 text-sm transition-colors ${
                         has(h.name)
-                          ? "border border-ha-green bg-ha-green text-ha-white"
+                          ? "border border-ha-green bg-ha-green text-ha-base"
                           : "border border-dashed border-ha-green/40 bg-ha-green/5 text-ha-green-deep hover:border-ha-green/70 hover:bg-ha-green/10"
                       }`}
                     >
                       #{h.name}
-                      <span className={`ml-1 text-[10px] ${has(h.name) ? "text-ha-white/70" : "text-ha-ink/40"}`}>
+                      <span className={`ml-1 text-[10px] ${has(h.name) ? "text-ha-base/70" : "text-ha-ink/55"}`}>
                         {pickLoc(h.category, h.categoryLoc, locale)}
                       </span>
                       {!has(h.name) && <span aria-hidden className="ml-1 text-ha-ink/40">›</span>}
@@ -579,7 +579,7 @@ export default function TagPicker({ popular, caption, onPick, onRemove, mode = "
               </div>
             </div>
           ) : catalog === null ? (
-            <span className="px-1 py-2 text-xs text-ha-ink/45">
+            <span className="px-1 py-2 text-xs text-ha-ink/60">
               {catalogError ? t("tag.dict.error") : loadingCatalog ? t("tag.dict.loading") : "—"}
             </span>
           ) : cat === null ? (
@@ -608,7 +608,7 @@ export default function TagPicker({ popular, caption, onPick, onRemove, mode = "
                   className={drillChipClass}
                 >
                   {genusLabel(g, locale)}
-                  <span className="ml-1 text-[10px] text-ha-ink/40">{g.varieties.length}</span>
+                  <span className="ml-1 text-[10px] text-ha-ink/55">{g.varieties.length}</span>
                   <span aria-hidden className="ml-1 text-ha-ink/40">›</span>
                 </button>
               ))}
@@ -623,7 +623,7 @@ export default function TagPicker({ popular, caption, onPick, onRemove, mode = "
                   aria-pressed={has(genus.name)}
                   className={`rounded-full px-3 py-1 text-sm font-medium transition-colors ${
                     has(genus.name)
-                      ? "border border-ha-green bg-ha-green text-ha-white"
+                      ? "border border-ha-green bg-ha-green text-ha-base"
                       : "border border-ha-green/60 bg-ha-green/10 text-ha-green-deep hover:bg-ha-green/20"
                   }`}
                 >

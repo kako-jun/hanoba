@@ -144,7 +144,7 @@ function PageContent({ page }: { page: BookPage }) {
             </div>
           )}
           <p className="text-base text-ha-ink/85 leading-relaxed [word-break:auto-phrase]">{page.lead}</p>
-          {page.note !== undefined && <p className="text-xs text-ha-ink/50 [word-break:auto-phrase]">{page.note}</p>}
+          {page.note !== undefined && <p className="text-xs text-ha-ink/55 [word-break:auto-phrase]">{page.note}</p>}
         </article>
       );
 
@@ -211,7 +211,7 @@ function PageContent({ page }: { page: BookPage }) {
             // 仮置きフレーム＝「絵は近日」の軽い未完感（ロック頁の veil ほど沈めない）。
             // 薄いインクの破線枠＋ごく薄い地、中央に読めるキャプション。
             <div className="flex aspect-[4/3] w-full items-center justify-center rounded-xl border border-dashed border-ha-green/30 bg-white/[0.03] px-6 text-center">
-              <span className="font-display text-sm tracking-wide text-ha-ink/45">
+              <span className="font-display text-sm tracking-wide text-ha-ink/60">
                 {t("cityHall.map.placeholder")}
               </span>
             </div>
@@ -233,7 +233,7 @@ function PageContent({ page }: { page: BookPage }) {
             ))}
           </ul>
           {/* 地図の注記。市政の窓口はページ共通領域に置く。 */}
-          <p className="text-xs text-ha-ink/50 [word-break:auto-phrase]">
+          <p className="text-xs text-ha-ink/55 [word-break:auto-phrase]">
             {page.note}
           </p>
         </article>
@@ -265,7 +265,7 @@ function PageContent({ page }: { page: BookPage }) {
               </li>
             ))}
           </ol>
-          <p className="text-xs text-ha-ink/50 [word-break:auto-phrase]">
+          <p className="text-xs text-ha-ink/55 [word-break:auto-phrase]">
             {page.note}
           </p>
         </article>

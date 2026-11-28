@@ -94,12 +94,12 @@ export default function CommentSection({ postId, onCountChange }: Props) {
 
       {/* 状態通知（読み込み・送受信エラー）を aria-live で読み上げる。 */}
       <div aria-live="polite">
-        {loading && <p className="text-xs text-ha-ink/45">{t("comment.loading")}</p>}
+        {loading && <p className="text-xs text-ha-ink/60">{t("comment.loading")}</p>}
         {error !== null && <p className="text-xs text-ha-pink">{error}</p>}
       </div>
 
       {comments !== null && comments.length === 0 && (
-        <p className="text-xs text-ha-ink/45">{t("comment.empty")}</p>
+        <p className="text-xs text-ha-ink/60">{t("comment.empty")}</p>
       )}
 
       {comments !== null && comments.length > 0 && (
@@ -134,7 +134,7 @@ export default function CommentSection({ postId, onCountChange }: Props) {
                         <span className="min-w-0 truncate text-xs font-medium text-ha-ink/80">{name}</span>
                       </a>
                     )}
-                    <time className="shrink-0 text-[11px] text-ha-ink/45">
+                    <time className="shrink-0 text-[11px] text-ha-ink/60">
                       {relativeTime(c.createdAt, now)}
                     </time>
                   </span>
@@ -143,7 +143,7 @@ export default function CommentSection({ postId, onCountChange }: Props) {
                       type="button"
                       onClick={() => setConfirmId(c.id)}
                       aria-label={t("comment.delete.aria")}
-                      className="shrink-0 rounded-full px-2 py-0.5 text-[11px] text-ha-ink/45 hover:bg-ha-pink/15 hover:text-ha-pink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ha-pink/40"
+                      className="shrink-0 rounded-full px-2 py-0.5 text-[11px] text-ha-ink/60 hover:bg-ha-pink/15 hover:text-ha-pink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ha-pink/40"
                     >
                       {t("comment.delete.label")}
                     </button>
@@ -159,7 +159,7 @@ export default function CommentSection({ postId, onCountChange }: Props) {
                     <button
                       type="button"
                       onClick={() => void onRemove(c.id)}
-                      className="rounded-full bg-ha-pink px-3 py-0.5 font-semibold text-ha-white hover:brightness-110 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-ha-pink/50"
+                      className="rounded-full bg-ha-pink px-3 py-0.5 font-semibold text-ha-base hover:brightness-110 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-ha-pink/50"
                     >
                       {t("comment.delete.label")}
                     </button>
@@ -172,7 +172,7 @@ export default function CommentSection({ postId, onCountChange }: Props) {
                     </button>
                   </div>
                 )}
-                {isRemoving && <p className="pl-8 text-[11px] text-ha-ink/45">{t("comment.deleting")}</p>}
+                {isRemoving && <p className="pl-8 text-[11px] text-ha-ink/60">{t("comment.deleting")}</p>}
               </li>
             );
           })}
@@ -197,7 +197,7 @@ export default function CommentSection({ postId, onCountChange }: Props) {
             type="button"
             onClick={() => void onSubmit()}
             disabled={!canSubmit}
-            className="rounded-full bg-ha-green px-5 py-2 text-sm font-semibold text-ha-white shadow-sm shadow-ha-green/30 enabled:hover:opacity-90 enabled:hover:shadow-md transition-all disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-full bg-ha-green px-5 py-2 text-sm font-semibold text-ha-base shadow-sm shadow-ha-green/30 enabled:hover:opacity-90 enabled:hover:shadow-md transition-all disabled:cursor-not-allowed disabled:opacity-40"
           >
             {submitting ? t("comment.submit.posting") : t("comment.submit")}
           </button>

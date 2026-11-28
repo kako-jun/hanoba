@@ -702,7 +702,7 @@ export default function Composer({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
                 onClick={handleSubmit}
                 disabled={!canSubmit}
                 aria-describedby={!posting && missing.length > 0 ? "hanoba-compose-shortfall" : undefined}
-                className="inline-flex items-center gap-2 rounded-full bg-ha-pink text-ha-white px-6 py-3 font-semibold shadow-sm shadow-ha-pink/30 enabled:hover:opacity-90 enabled:hover:shadow-md transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-2 rounded-full bg-ha-pink text-ha-base px-6 py-3 font-semibold shadow-sm shadow-ha-pink/30 enabled:hover:opacity-90 enabled:hover:shadow-md transition-all disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 {posting ? (
                   // 綿はボタンから飛び出した側なので、ボタンに残す稼働サインは綿マークではなく

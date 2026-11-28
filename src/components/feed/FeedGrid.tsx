@@ -108,7 +108,7 @@ export default function FeedGrid({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
         <button
           type="button"
           onClick={() => void load()}
-          className="rounded-full bg-ha-green text-ha-white px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all"
+          className="rounded-full bg-ha-green text-ha-base px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all"
         >
           {t("common.retry")}
         </button>
@@ -121,7 +121,7 @@ export default function FeedGrid({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
       <section className="flex flex-col gap-4">
         {activeTag !== null && (
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-ha-green text-ha-white px-3 py-1 text-sm font-medium">
+            <span className="rounded-full bg-ha-green text-ha-base px-3 py-1 text-sm font-medium">
               #{activeTag}
             </span>
             <button
@@ -143,7 +143,7 @@ export default function FeedGrid({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
               <p className="text-ha-ink/70">{t("feed.empty")}</p>
               <a
                 href="/compose"
-                className="rounded-full bg-ha-green text-ha-white px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all"
+                className="rounded-full bg-ha-green text-ha-base px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all"
               >
                 {t("nav.compose")}
               </a>

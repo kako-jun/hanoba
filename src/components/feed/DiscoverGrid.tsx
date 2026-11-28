@@ -175,7 +175,7 @@ export default function DiscoverGrid({ lang = DEFAULT_LOCALE }: { lang?: Locale 
             <button
               type="button"
               onClick={() => void applyTags(tags, "none")}
-              className="rounded-full bg-ha-green text-ha-white px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all"
+              className="rounded-full bg-ha-green text-ha-base px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all"
             >
               {t("common.retry")}
             </button>

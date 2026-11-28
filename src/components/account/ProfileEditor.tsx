@@ -211,7 +211,7 @@ export default function ProfileEditor({ bare = false, nameHint }: Props) {
               <span className="text-sm font-semibold text-ha-ink/85 truncate">
                 {bare ? t("account.profile.heading") : (name ?? t("account.handle.unset"))}
               </span>
-              <span className="text-xs text-ha-ink/50">{t("account.profile.sub")}</span>
+              <span className="text-xs text-ha-ink/55">{t("account.profile.sub")}</span>
             </span>
           </span>
           <span className="shrink-0 flex flex-col items-end gap-0.5">
@@ -232,7 +232,7 @@ export default function ProfileEditor({ bare = false, nameHint }: Props) {
           </span>
         </div>
         {nameMissing && (
-          <span className="text-[11px] text-ha-ink/50 text-right">{t("account.profile.editHint")}</span>
+          <span className="text-[11px] text-ha-ink/55 text-right">{t("account.profile.editHint")}</span>
         )}
       </div>
 
@@ -248,7 +248,7 @@ export default function ProfileEditor({ bare = false, nameHint }: Props) {
                   type="button"
                   onClick={() => fileRef.current?.click()}
                   disabled={uploading}
-                  className="inline-flex items-center gap-[5px] rounded-full bg-ha-green text-ha-white px-3.5 py-1.5 text-sm font-semibold hover:brightness-110 disabled:opacity-50 transition"
+                  className="inline-flex items-center gap-[5px] rounded-full bg-ha-green text-ha-base px-3.5 py-1.5 text-sm font-semibold hover:brightness-110 disabled:opacity-50 transition"
                 >
                   <Icon name="image" className="w-4 h-4" />
                   {uploading ? t("account.profile.icon.uploading") : t("account.profile.icon.pick")}
@@ -326,7 +326,7 @@ export default function ProfileEditor({ bare = false, nameHint }: Props) {
                         className="rounded-full bg-white/10 border border-white/15 pl-3.5 py-2.5 text-sm text-ha-ink placeholder:text-ha-ink/40 focus:outline-none focus:ring-2 focus:ring-ha-green/30"
                       />
                       {label !== null && (
-                        <span className="pl-3.5 text-[11px] text-ha-ink/45">{label}</span>
+                        <span className="pl-3.5 text-[11px] text-ha-ink/60">{label}</span>
                       )}
                     </div>
                     <div className="flex shrink-0 items-center gap-0.5">
@@ -394,7 +394,7 @@ export default function ProfileEditor({ bare = false, nameHint }: Props) {
               type="button"
               onClick={() => void save()}
               disabled={status === "saving" || nameMissing}
-              className="rounded-full bg-ha-green text-ha-white px-5 py-2 text-sm font-semibold hover:brightness-110 disabled:opacity-50 transition"
+              className="rounded-full bg-ha-green text-ha-base px-5 py-2 text-sm font-semibold hover:brightness-110 disabled:opacity-50 transition"
             >
               {status === "saving" ? t("account.profile.saving") : t("account.profile.save")}
             </button>

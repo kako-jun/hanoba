@@ -123,7 +123,7 @@ export default function RankingBoard({ lang = DEFAULT_LOCALE }: { lang?: Locale 
           <p className="text-ha-ink/70">{t("ranking.board.error")}</p>
           <a
             href="/ranking"
-            className="rounded-full bg-ha-green text-ha-white px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all"
+            className="rounded-full bg-ha-green text-ha-base px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all"
           >
             {t("ranking.board.reload")}
           </a>
@@ -142,7 +142,7 @@ export default function RankingBoard({ lang = DEFAULT_LOCALE }: { lang?: Locale 
           </p>
           <a
             href="/compose"
-            className="inline-flex items-center rounded-full bg-ha-green text-ha-white px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all"
+            className="inline-flex items-center rounded-full bg-ha-green text-ha-base px-6 py-2.5 font-semibold shadow-sm shadow-ha-green/30 hover:brightness-110 hover:shadow-md transition-all"
           >
             {t("ranking.board.firstPost")}
           </a>

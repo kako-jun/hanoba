@@ -38,7 +38,7 @@ export default function ActivityHeatmap({ posts }: { posts: FeedPost[] }) {
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <p className="flex items-center gap-1.5 text-sm font-medium text-ha-ink/70">
           {t("activity.heading")}
-          <span className="text-xs font-normal text-ha-ink/45">{t("activity.heading.note", { weeks: WEEKS })}</span>
+          <span className="text-xs font-normal text-ha-ink/60">{t("activity.heading.note", { weeks: WEEKS })}</span>
         </p>
         {/* 濃淡の凡例（少 → 多）。何が濃さを表すか一目で分かるように（kako-jun「さっぱりわからない」）。 */}
         <span className="flex items-center gap-1 text-[10px] text-ha-ink/45" aria-hidden>
@@ -58,7 +58,7 @@ export default function ActivityHeatmap({ posts }: { posts: FeedPost[] }) {
         {/* 曜日ラベル列（#345・英語3文字略7日を省略せず全行に・行位置を草マスと揃える・#389）。 */}
         <div className="flex shrink-0 flex-col gap-0.5 pr-1">
           {WEEKDAY_LABELS.map((d, r) => (
-            <span key={r} className="flex h-2.5 items-center whitespace-nowrap text-[8px] leading-none text-ha-ink/40">
+            <span key={r} className="flex h-2.5 items-center whitespace-nowrap text-[8px] leading-none text-ha-ink/55">
               {d}
             </span>
           ))}

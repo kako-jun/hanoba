@@ -373,7 +373,7 @@ export default function PostDetail({
           type="button"
           onClick={() => onClose()}
           aria-label={t("common.close")}
-          className="absolute top-3 right-3 z-10 grid place-items-center rounded-full bg-black/40 backdrop-blur-md text-ha-white w-8 h-8 hover:bg-ha-green transition-colors"
+          className="absolute top-3 right-3 z-10 grid place-items-center rounded-full bg-black/40 backdrop-blur-md text-ha-white w-8 h-8 hover:bg-ha-green hover:text-ha-base transition-colors"
         >
           <Icon name="close" className="w-4 h-4" />
         </button>
@@ -425,7 +425,7 @@ export default function PostDetail({
                     type="button"
                     onClick={() => setPhotoIndex((i) => prevPhotoIndex(i, post.imageUrls.length))}
                     aria-label={t("detail.photo.prev")}
-                    className="absolute left-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-ha-white backdrop-blur-md hover:bg-ha-green transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ha-green"
+                    className="absolute left-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-ha-white backdrop-blur-md hover:bg-ha-green hover:text-ha-base transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ha-green"
                   >
                     <Icon name="chevron" className="h-5 w-5 rotate-90" />
                   </button>
@@ -433,7 +433,7 @@ export default function PostDetail({
                     type="button"
                     onClick={() => setPhotoIndex((i) => nextPhotoIndex(i, post.imageUrls.length))}
                     aria-label={t("detail.photo.next")}
-                    className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-ha-white backdrop-blur-md hover:bg-ha-green transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ha-green"
+                    className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-ha-white backdrop-blur-md hover:bg-ha-green hover:text-ha-base transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ha-green"
                   >
                     <Icon name="chevron" className="h-5 w-5 -rotate-90" />
                   </button>
@@ -496,7 +496,7 @@ export default function PostDetail({
               catalog 未ロード時は出さない（hashtags のみで組み、caption の free-text 検出はしない）。 */}
           {fuda.length > 0 && (
             <div className="flex flex-col gap-1.5">
-              <span className="text-[11px] font-medium uppercase tracking-wider text-ha-ink/45">
+              <span className="text-[11px] font-medium uppercase tracking-wider text-ha-ink/60">
                 {t("detail.fuda.heading")}
               </span>
               <FudaList fuda={fuda} />
@@ -510,7 +510,7 @@ export default function PostDetail({
                   <button
                     type="button"
                     onClick={() => onSelectHashtag(tag)}
-                    className="rounded-full bg-ha-green-soft text-ha-green-deep px-3 py-1 text-sm font-medium hover:bg-ha-green hover:text-ha-white transition-colors"
+                    className="rounded-full bg-ha-green-soft text-ha-green-deep px-3 py-1 text-sm font-medium hover:bg-ha-green hover:text-ha-base transition-colors"
                   >
                     {/* 表示だけ閲覧言語に訳す（カテゴリ/属＝#460）。実タグ（key・onSelectHashtag）は ja 正準で不変。 */}
                     #{index ? localizeHashtag(tag, locale, index.hashtagLoc) : tag}
@@ -612,7 +612,7 @@ export default function PostDetail({
                           openXShare(buildXShareWhole(post.caption, [], permalink));
                           setShareOpen(false);
                         }}
-                        className="whitespace-nowrap rounded-full px-3 py-1 text-left text-xs font-medium text-ha-ink/80 hover:bg-ha-green hover:text-ha-white transition-colors"
+                        className="whitespace-nowrap rounded-full px-3 py-1 text-left text-xs font-medium text-ha-ink/80 hover:bg-ha-green hover:text-ha-base transition-colors"
                       >
                         {t("detail.share.whole")}
                       </button>
@@ -625,7 +625,7 @@ export default function PostDetail({
                             openXShare(part);
                             setShareOpen(false);
                           }}
-                          className="whitespace-nowrap rounded-full px-3 py-1 text-left text-xs font-medium tabular-nums text-ha-ink/80 hover:bg-ha-green hover:text-ha-white transition-colors"
+                          className="whitespace-nowrap rounded-full px-3 py-1 text-left text-xs font-medium tabular-nums text-ha-ink/80 hover:bg-ha-green hover:text-ha-base transition-colors"
                         >
                           {i + 1}/{shareParts.length}
                         </button>

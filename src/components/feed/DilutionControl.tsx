@@ -64,7 +64,7 @@ export default function DilutionControl({ pubkey, authorName }: Props) {
         aria-expanded={open}
         className={`inline-flex items-center gap-1.5 self-start rounded-full px-2.5 py-1 text-xs transition-colors ${
           level === null
-            ? "text-ha-ink/45 hover:text-ha-ink/75"
+            ? "text-ha-ink/60 hover:text-ha-ink/75"
             : "text-ha-green-deep hover:text-ha-green"
         }`}
       >

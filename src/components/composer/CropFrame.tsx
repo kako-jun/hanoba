@@ -300,7 +300,7 @@ export default function CropFrame({
           return (
             <div className="flex w-full max-w-full flex-col gap-1.5">
               <div className="flex items-center justify-between gap-1.5">
-                <span className="text-xs text-ha-ink/45">{t("crop.rotate.label")}</span>
+                <span className="text-xs text-ha-ink/60">{t("crop.rotate.label")}</span>
                 <span className="text-xs tabular-nums text-ha-ink/55">{fine.toFixed(1)}°</span>
               </div>
               <div className="flex items-center gap-1.5">

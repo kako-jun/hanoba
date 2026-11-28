@@ -64,7 +64,7 @@ function ArticleContent({ article }: { article: GazetteArticle }) {
           {article.heading}
         </h2>
         {/* 公開日は保存形式のまま（#347 の撮影日と同じ思想＝locale で書式を変えない）。 */}
-        <p className="text-xs text-ha-ink/50 tabular-nums">{article.date}</p>
+        <p className="text-xs text-ha-ink/55 tabular-nums">{article.date}</p>
       </div>
       <MayorMark />
       {/* 記事の挿絵1枚（任意）。市民手帳の guide ページ種と同じマークアップに寄せる（#560）。 */}

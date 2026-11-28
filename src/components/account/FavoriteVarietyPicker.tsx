@@ -96,7 +96,7 @@ export default function FavoriteVarietyPicker({
   const itemClass = (name: string) =>
     `inline-flex items-baseline rounded-full px-3 py-1 text-sm transition-colors ${
       has(name)
-        ? "border border-ha-green bg-ha-green text-ha-white"
+        ? "border border-ha-green bg-ha-green text-ha-base"
         : "glass text-ha-ink hover:border-ha-green/50 hover:text-ha-green-deep"
     }`;
 
@@ -116,7 +116,7 @@ export default function FavoriteVarietyPicker({
                 type="button"
                 onClick={() => toggle(name)}
                 aria-label={t("account.favorites.removeAria", { name })}
-                className="inline-flex items-center gap-1 rounded-full border border-ha-green bg-ha-green px-3 py-1 text-sm text-ha-white hover:brightness-110 transition"
+                className="inline-flex items-center gap-1 rounded-full border border-ha-green bg-ha-green px-3 py-1 text-sm text-ha-base hover:brightness-110 transition"
               >
                 {name}
                 <Icon name="close" className="h-3.5 w-3.5" />
@@ -174,20 +174,20 @@ export default function FavoriteVarietyPicker({
 
           {searching ? (
             <div className="flex flex-wrap gap-1.5">
-              {loading && catalog === null && <span className="text-xs text-ha-ink/45">{t("tag.dict.loading")}</span>}
+              {loading && catalog === null && <span className="text-xs text-ha-ink/60">{t("tag.dict.loading")}</span>}
               {error && <span className="text-xs text-ha-pink">{t("tag.dict.error")}</span>}
               {hits.length === 0 && !showFreeform && !loading && (
-                <span className="text-xs text-ha-ink/45">{t("tag.noResults")}</span>
+                <span className="text-xs text-ha-ink/60">{t("tag.noResults")}</span>
               )}
               {hits.map((h) => (
                 <button key={`${h.kind}-${h.name}`} type="button" onClick={() => toggle(h.name)} aria-pressed={has(h.name)} className={itemClass(h.name)}>
                   <span className="shrink-0">{h.name}</span>
-                  <span className={`ml-1 text-[10px] ${has(h.name) ? "text-ha-white/70" : "text-ha-ink/40"}`}>
+                  <span className={`ml-1 text-[10px] ${has(h.name) ? "text-ha-base/70" : "text-ha-ink/55"}`}>
                     {h.kind === "variety" ? (h.genus ?? h.category) : h.category}
                   </span>
                   {h.sci !== undefined && h.sci !== "" && (
                     <span aria-hidden data-sci className="ml-1 inline-block min-w-0 max-w-full truncate">
-                      <SciName sci={h.sci} className={`text-[10px] ${has(h.name) ? "text-ha-white/70" : "text-ha-ink/40"}`} />
+                      <SciName sci={h.sci} className={`text-[10px] ${has(h.name) ? "text-ha-base/70" : "text-ha-ink/55"}`} />
                     </span>
                   )}
                 </button>
@@ -203,7 +203,7 @@ export default function FavoriteVarietyPicker({
               )}
             </div>
           ) : catalog === null ? (
-            <span className="px-1 py-2 text-xs text-ha-ink/45">
+            <span className="px-1 py-2 text-xs text-ha-ink/60">
               {error ? t("tag.dict.error") : loading ? t("tag.dict.loading") : t("account.favorites.dict.empty")}
             </span>
           ) : cat === null ? (
@@ -219,7 +219,7 @@ export default function FavoriteVarietyPicker({
               {cat.genera.map((g) => (
                 <button key={g.name} type="button" onClick={() => setGenus(g)} className="glass rounded-full px-3 py-1 text-sm text-ha-ink hover:border-ha-green/50 hover:text-ha-green-deep transition-colors">
                   {g.name}
-                  <span className="ml-1 text-[10px] text-ha-ink/40">{g.varieties.length}</span>
+                  <span className="ml-1 text-[10px] text-ha-ink/55">{g.varieties.length}</span>
                   <span aria-hidden className="ml-1 text-ha-ink/40">›</span>
                 </button>
               ))}
@@ -236,7 +236,7 @@ export default function FavoriteVarietyPicker({
                   <span className="shrink-0">{v.name}</span>
                   {v.sci !== undefined && v.sci !== "" && (
                     <span aria-hidden data-sci className="ml-1 inline-block min-w-0 max-w-full truncate">
-                      <SciName sci={v.sci} className={`text-[10px] ${has(v.name) ? "text-ha-white/70" : "text-ha-ink/40"}`} />
+                      <SciName sci={v.sci} className={`text-[10px] ${has(v.name) ? "text-ha-base/70" : "text-ha-ink/55"}`} />
                     </span>
                   )}
                 </button>

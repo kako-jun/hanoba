@@ -28,7 +28,7 @@ export default function PostFAB({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
     <a
       href="/compose"
       aria-label={t("fab.compose.aria")}
-      className="fixed bottom-5 right-[4.75rem] z-40 grid place-items-center w-11 h-11 rounded-full bg-ha-green text-ha-white shadow-lg hover:brightness-110 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-ha-green"
+      className="fixed bottom-5 right-[4.75rem] z-40 grid place-items-center w-11 h-11 rounded-full bg-ha-green text-ha-base shadow-lg hover:brightness-110 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-ha-green"
     >
       <img src="/post-fab.webp" alt="" className="h-7 w-auto" draggable={false} />
     </a>

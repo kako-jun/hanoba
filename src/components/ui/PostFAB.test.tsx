@@ -19,7 +19,7 @@ describe("PostFAB（#283）", () => {
     render(<PostFAB />);
     const link = screen.getByRole("link", { name: "投稿する" });
     // 主要クラス（固定配置・円形・塗り緑・ScrollToTop の左スロット）を持つ。
-    for (const cls of ["fixed", "bottom-5", "right-[4.75rem]", "rounded-full", "bg-ha-green", "text-ha-white"]) {
+    for (const cls of ["fixed", "bottom-5", "right-[4.75rem]", "rounded-full", "bg-ha-green", "text-ha-base"]) {
       expect(link).toHaveClass(cls);
     }
   });

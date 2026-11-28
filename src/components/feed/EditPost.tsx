@@ -159,7 +159,7 @@ export default function EditPost({ post, onClose, onEdited }: Props) {
               <button
                 type="button"
                 onClick={() => void save()}
-                className="rounded-full bg-ha-pink px-5 py-2 text-sm font-semibold text-ha-white shadow-sm shadow-ha-pink/30 hover:brightness-110 transition"
+                className="rounded-full bg-ha-pink px-5 py-2 text-sm font-semibold text-ha-base shadow-sm shadow-ha-pink/30 hover:brightness-110 transition"
               >
                 {t("edit.confirm.submit")}
               </button>
@@ -179,7 +179,7 @@ export default function EditPost({ post, onClose, onEdited }: Props) {
               type="button"
               onClick={() => setStage("confirm")}
               disabled={!canSave || stage === "saving"}
-              className="inline-flex items-center gap-2 rounded-full bg-ha-green px-5 py-2 text-sm font-semibold text-ha-white shadow-sm shadow-ha-green/30 enabled:hover:brightness-110 transition disabled:opacity-40 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-2 rounded-full bg-ha-green px-5 py-2 text-sm font-semibold text-ha-base shadow-sm shadow-ha-green/30 enabled:hover:brightness-110 transition disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {stage === "saving" ? (
                 <>
