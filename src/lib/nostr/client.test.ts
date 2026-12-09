@@ -19,7 +19,7 @@ vi.mock("./keys.ts", async (importOriginal) => ({
   signTemplate: (...args: unknown[]) => signTemplateMock(...args),
 }));
 
-import { GENERAL_RELAYS, HINT_RELAYS, RELAYS, SEARCH_RELAYS } from "./constants.ts";
+import { ARCHIVE_RELAYS, GENERAL_RELAYS, HINT_RELAYS, RELAYS, SEARCH_RELAYS } from "./constants.ts";
 import {
   confirmEventStored,
   deletePostImages,
@@ -896,10 +896,11 @@ describe("リレー構成と死んだリレーの許容（#565）", () => {
     expect(querySyncMock.mock.calls[0]![2]).toEqual({ maxWait: 4000 });
   });
 
-  it("アーカイブリレー（#567）は GENERAL_RELAYS の先頭で、共有リンクのヒント（HINT_RELAYS）には含めない", () => {
-    expect(GENERAL_RELAYS[0]).toBe("wss://nostr-keep-relay.kako-jun.workers.dev");
-    expect(RELAYS).toContain(GENERAL_RELAYS[0]);
-    expect(HINT_RELAYS as readonly string[]).not.toContain(GENERAL_RELAYS[0]);
+  it("アーカイブリレー（#567）は publish 先（RELAYS）にだけ含め、読み出し（GENERAL_RELAYS）・共有リンクのヒントには含めない", () => {
+    expect(ARCHIVE_RELAYS[0]).toBe("wss://nostr-keep-relay.kako-jun.workers.dev");
+    expect(RELAYS).toContain(ARCHIVE_RELAYS[0]);
+    expect(GENERAL_RELAYS as readonly string[]).not.toContain(ARCHIVE_RELAYS[0]);
+    expect(HINT_RELAYS as readonly string[]).not.toContain(ARCHIVE_RELAYS[0]);
   });
 
   it("アーカイブリレーが blocked で拒否しても、他の1本が OK なら publish は成功する（エラーを出さない）", async () => {
