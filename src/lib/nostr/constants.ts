@@ -4,16 +4,16 @@
 export const SEARCH_RELAYS = ["wss://search.nos.today"] as const;
 
 /**
- * アーカイブリレー（#567）。t=hanoba / t=mypace 付きの投稿と、その著者の kind:0 だけを保管する。
- * **publish 専用**（読み取りには使わない）。NIP-09 の kind:5 は `t` タグが無く `OK false "blocked: ..."` で
- * 拒否され、アーカイブ側には元投稿が残る。読みに使うと、削除・編集で消したはずの旧投稿がフィードに復活するため
- * GENERAL_RELAYS（読み出し）には入れない。拒否は publish が Promise.any なので他の1本が OK なら無視される。
- * 共有リンクのヒント（HINT_RELAYS）にも含めない。
+ * アーカイブリレー（#567）。t=hanoba / t=mypace 付きの投稿と、その著者の kind:0 を保管する。
+ * NIP-09 を尊重する: 著者本人の kind:5 で対象を削除し、削除済み id の再投入は拒否し、削除済みは配信しない。
+ * このため読み出しに使っても削除・編集で消した旧投稿は復活しない（GENERAL_RELAYS に含める）。
+ * 共有リンクのヒント（HINT_RELAYS）には含めない。
  */
 export const ARCHIVE_RELAYS = ["wss://nostr-keep-relay.kako-jun.workers.dev"] as const;
 
 /** 一般の publish / subscribe 用リレー。 */
 export const GENERAL_RELAYS = [
+  ...ARCHIVE_RELAYS,
   "wss://relay.damus.io",
   "wss://nos.lol",
   "wss://nostr.mom",
@@ -28,8 +28,8 @@ export const GENERAL_RELAYS = [
  */
 export const HINT_RELAYS = ["wss://nostr.mom", "wss://yabu.me"] as const satisfies readonly (typeof GENERAL_RELAYS)[number][];
 
-/** 全リレー（検索＋アーカイブ＋一般）。publish はここ全体へ送る。 */
-export const RELAYS = [...SEARCH_RELAYS, ...ARCHIVE_RELAYS, ...GENERAL_RELAYS];
+/** 全リレー（検索＋一般。アーカイブは GENERAL_RELAYS に含まれる＝重複なし）。publish はここ全体へ送る。 */
+export const RELAYS = [...SEARCH_RELAYS, ...GENERAL_RELAYS];
 
 /** mypace タイムライン出現の必須タグ値。 */
 export const TAG_MYPACE = "mypace";
