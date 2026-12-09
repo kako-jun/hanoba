@@ -10,7 +10,7 @@
 //   - applyPostParamTo: URLSearchParams に `?p=` を in-place で書く/消す（他クエリは触らない）。
 
 import { nip19 } from "nostr-tools";
-import { GENERAL_RELAYS } from "../nostr/constants.ts";
+import { HINT_RELAYS } from "../nostr/constants.ts";
 import type { FeedPost } from "../feed/parse.ts";
 
 /**
@@ -27,7 +27,7 @@ const EVENT_ID_HEX = /^[0-9a-f]{64}$/;
  *
  * - id が 64桁小文字 hex でなければ null（空 id を渡すと nip19 は見た目だけ正しい無意味な nevent を
  *   作るため、エンコード前に弾く）。
- * - nevent エンコード（author＋一般リレー2本をヒント）を試み、失敗時は note（id だけ）にフォールバック。
+ * - nevent エンコード（author＋ヒント用リレー2本）を試み、失敗時は note（id だけ）にフォールバック。
  * - note も失敗（壊れた id）なら null。
  */
 export function encodePostNevent(post: Pick<FeedPost, "id" | "pubkey">): string | null {
@@ -36,8 +36,8 @@ export function encodePostNevent(post: Pick<FeedPost, "id" | "pubkey">): string 
     return nip19.neventEncode({
       id: post.id,
       author: post.pubkey,
-      // アプリの一般リレーを2本ヒントに添える（他クライアントが投稿を引けるように）。
-      relays: GENERAL_RELAYS.slice(0, 2),
+      // 実データのある安定リレー（HINT_RELAYS）を2本ヒントに添える（他クライアントが投稿を引けるように）。
+      relays: [...HINT_RELAYS],
     });
   } catch {
     try {

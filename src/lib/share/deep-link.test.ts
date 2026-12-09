@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { nip19 } from "nostr-tools";
 import { applyPostParamTo, encodePostNevent, readPostParam } from "./deep-link.ts";
+import { HINT_RELAYS } from "../nostr/constants.ts";
 
 // #386 deep-link `?p=<nevent>` の純粋ロジック。relay には触れず nip19 のみで往復を照合する。
 const ID = "e".repeat(64);
@@ -17,6 +18,9 @@ describe("encodePostNevent", () => {
       expect(decoded.data.author).toBe(PUBKEY);
       // 一般リレー2本をヒントに添える＝relays は1本以上。
       expect((decoded.data.relays ?? []).length).toBeGreaterThanOrEqual(1);
+      // damus（503）・nos.lol（投稿が少ない）はヒントに入れない（#565）。
+      expect(decoded.data.relays).toEqual([...HINT_RELAYS]);
+      expect(decoded.data.relays).not.toContain("wss://relay.damus.io");
     }
   });
 
