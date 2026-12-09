@@ -22,7 +22,9 @@ vi.mock("./keys.ts", async (importOriginal) => ({
 import { ARCHIVE_RELAYS, GENERAL_RELAYS, HINT_RELAYS, RELAYS, SEARCH_RELAYS } from "./constants.ts";
 import {
   confirmEventStored,
+  deletePost,
   deletePostImages,
+  editPost,
   deleteReaction,
   fetchDiscoverFiltered,
   fetchEngagementCountsBatch,
@@ -896,11 +898,43 @@ describe("リレー構成と死んだリレーの許容（#565）", () => {
     expect(querySyncMock.mock.calls[0]![2]).toEqual({ maxWait: 4000 });
   });
 
-  it("アーカイブリレー（#567）は publish 先（RELAYS）にだけ含め、読み出し（GENERAL_RELAYS）・共有リンクのヒントには含めない", () => {
+  it("アーカイブリレー（#567）は読み出し（GENERAL_RELAYS）の先頭に含め、publish（RELAYS）には1回だけ含め、共有リンクのヒントには含めない", () => {
     expect(ARCHIVE_RELAYS[0]).toBe("wss://nostr-keep-relay.kako-jun.workers.dev");
-    expect(RELAYS).toContain(ARCHIVE_RELAYS[0]);
-    expect(GENERAL_RELAYS as readonly string[]).not.toContain(ARCHIVE_RELAYS[0]);
+    expect(GENERAL_RELAYS[0]).toBe(ARCHIVE_RELAYS[0]);
+    expect(RELAYS.filter((r) => r === ARCHIVE_RELAYS[0])).toHaveLength(1);
+    expect(new Set(RELAYS).size).toBe(RELAYS.length);
     expect(HINT_RELAYS as readonly string[]).not.toContain(ARCHIVE_RELAYS[0]);
+  });
+
+  it("読み出し（fetchHanobaFeed）はアーカイブを含む GENERAL_RELAYS へ問い合わせ、複数リレーが同じ id を返しても1件に dedupe する", async () => {
+    const dup = { id: "a".repeat(64), pubkey: PUBKEY, created_at: 1700000003, kind: 1, tags: [["t", "hanoba"]], content: "咲いた https://image.nostr.build/x.jpg", sig: "" };
+    querySyncMock.mockResolvedValue([dup, { ...dup }, { ...dup }]);
+    const { posts } = await fetchHanobaFeed(50);
+    expect(querySyncMock.mock.calls[0]![0]).toContain(ARCHIVE_RELAYS[0]);
+    expect(posts).toHaveLength(1);
+  });
+
+  it("削除（deletePost）は kind:5 を、アーカイブを含む RELAYS 全体へ publish する", async () => {
+    const del = { ...ev, id: "f".repeat(64), kind: 5, tags: [["e", "p".repeat(64)]] };
+    signTemplateMock.mockReset().mockResolvedValue(del);
+    publishMock.mockReturnValue([Promise.reject(new Error("blocked: x")), Promise.resolve("ok")]);
+    await deletePost({ id: "p".repeat(64), imageUrls: [] } as never);
+    expect(signTemplateMock).toHaveBeenCalledWith(expect.objectContaining({ kind: 5, tags: [["e", "p".repeat(64)]] }));
+    expect(publishMock).toHaveBeenCalledWith(RELAYS, del);
+    expect((publishMock.mock.calls[0]![0] as string[])).toContain(ARCHIVE_RELAYS[0]);
+  });
+
+  it("編集（editPost）は新投稿 → 旧投稿の kind:5 の順に、どちらも RELAYS 全体（アーカイブ含む）へ publish する", async () => {
+    const oldId = "o".repeat(64);
+    const created = { ...ev, id: "n".repeat(64) };
+    const del = { ...ev, id: "m".repeat(64), kind: 5, tags: [["e", oldId]] };
+    signTemplateMock.mockReset().mockResolvedValueOnce(created).mockResolvedValueOnce(del);
+    publishMock.mockReturnValue([Promise.resolve("ok")]);
+    const got = await editPost({ oldEventId: oldId, caption: "直した" });
+    expect(got).toBe(created);
+    expect(publishMock.mock.calls.map((c) => c[1])).toEqual([created, del]);
+    for (const c of publishMock.mock.calls) expect(c[0]).toEqual(RELAYS);
+    expect(signTemplateMock.mock.calls[1]![0]).toEqual(expect.objectContaining({ kind: 5, tags: [["e", oldId]] }));
   });
 
   it("アーカイブリレーが blocked で拒否しても、他の1本が OK なら publish は成功する（エラーを出さない）", async () => {
