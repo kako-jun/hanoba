@@ -4,7 +4,14 @@
 export const SEARCH_RELAYS = ["wss://search.nos.today"] as const;
 
 /** 一般の publish / subscribe 用リレー。 */
-export const GENERAL_RELAYS = ["wss://relay.damus.io", "wss://nos.lol"] as const;
+export const GENERAL_RELAYS = [
+  "wss://relay.damus.io",
+  "wss://nos.lol",
+  "wss://nostr.mom",
+  "wss://nostr.oxtr.dev",
+  "wss://yabu.me",
+  "wss://relay.nostr.wirednet.jp",
+] as const;
 
 /** 全リレー（検索＋一般）。publish はここ全体へ送る。 */
 export const RELAYS = [...SEARCH_RELAYS, ...GENERAL_RELAYS];
