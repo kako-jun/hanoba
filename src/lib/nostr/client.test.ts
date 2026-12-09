@@ -19,7 +19,7 @@ vi.mock("./keys.ts", async (importOriginal) => ({
   signTemplate: (...args: unknown[]) => signTemplateMock(...args),
 }));
 
-import { GENERAL_RELAYS, RELAYS, SEARCH_RELAYS } from "./constants.ts";
+import { GENERAL_RELAYS, HINT_RELAYS, RELAYS, SEARCH_RELAYS } from "./constants.ts";
 import {
   confirmEventStored,
   deletePostImages,
@@ -894,6 +894,35 @@ describe("リレー構成と死んだリレーの許容（#565）", () => {
     await expect(confirmEventStored(ev.id)).resolves.toBe(true);
     expect(querySyncMock.mock.calls[0]![0]).toEqual([...GENERAL_RELAYS]);
     expect(querySyncMock.mock.calls[0]![2]).toEqual({ maxWait: 4000 });
+  });
+
+  it("アーカイブリレー（#567）は GENERAL_RELAYS の先頭で、共有リンクのヒント（HINT_RELAYS）には含めない", () => {
+    expect(GENERAL_RELAYS[0]).toBe("wss://nostr-keep-relay.kako-jun.workers.dev");
+    expect(RELAYS).toContain(GENERAL_RELAYS[0]);
+    expect(HINT_RELAYS as readonly string[]).not.toContain(GENERAL_RELAYS[0]);
+  });
+
+  it("アーカイブリレーが blocked で拒否しても、他の1本が OK なら publish は成功する（エラーを出さない）", async () => {
+    publishMock.mockReturnValue([
+      Promise.reject(new Error("blocked: not archived")),
+      Promise.resolve("ok"),
+      Promise.reject(new Error("blocked: not archived")),
+    ]);
+    await expect(publishEvent(ev)).resolves.toBeUndefined();
+  });
+
+  it("全リレーが拒否・失敗したときだけ publish は throw する", async () => {
+    publishMock.mockReturnValue([Promise.reject(new Error("blocked: x")), Promise.reject(new Error("503"))]);
+    await expect(publishEvent(ev)).rejects.toBeDefined();
+  });
+
+  it("confirmEventStored: リレーが空配列を返す（blocked で保管されなかった等）なら false、取得失敗も false（偽陽性にならない）", async () => {
+    querySyncMock.mockResolvedValueOnce([]);
+    await expect(confirmEventStored(ev.id)).resolves.toBe(false);
+    querySyncMock.mockResolvedValueOnce([{ ...ev, id: "e".repeat(64) }]);
+    await expect(confirmEventStored(ev.id)).resolves.toBe(false);
+    querySyncMock.mockRejectedValueOnce(new Error("closed"));
+    await expect(confirmEventStored(ev.id)).resolves.toBe(false);
   });
 
   it("みんなの植物: search リレーには search 付きのフィルタだけを送り、#t のみは送らない", async () => {

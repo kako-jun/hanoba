@@ -5,6 +5,10 @@ export const SEARCH_RELAYS = ["wss://search.nos.today"] as const;
 
 /** 一般の publish / subscribe 用リレー。 */
 export const GENERAL_RELAYS = [
+  // アーカイブリレー（#567）。t=hanoba / t=mypace 付きの投稿と、その著者の kind:0 だけを保管する。
+  // それ以外（リアクション・削除など）は `OK false "blocked: ..."` で拒否されるが、publish は
+  // Promise.any なので他の1本が OK なら成功のまま（拒否は無視される）。共有リンクのヒント（HINT_RELAYS）には含めない。
+  "wss://nostr-keep-relay.kako-jun.workers.dev",
   "wss://relay.damus.io",
   "wss://nos.lol",
   "wss://nostr.mom",
