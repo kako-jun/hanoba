@@ -19,7 +19,9 @@ vi.mock("./keys.ts", async (importOriginal) => ({
   signTemplate: (...args: unknown[]) => signTemplateMock(...args),
 }));
 
+import { GENERAL_RELAYS, RELAYS, SEARCH_RELAYS } from "./constants.ts";
 import {
+  confirmEventStored,
   deletePostImages,
   deleteReaction,
   fetchDiscoverFiltered,
@@ -29,6 +31,7 @@ import {
   fetchMyProfileResilient,
   fetchPostById,
   fetchReactionState,
+  publishEvent,
   publishReaction,
 } from "./client.ts";
 import type { Profile } from "../feed/parse.ts";
@@ -861,5 +864,45 @@ describe("fetchDiscoverFiltered（#554・until ページング）", () => {
     );
     const { rawCount } = await fetchDiscoverFiltered({ tags: ["トマト"] }, 100, 1700);
     expect(rawCount).toBe(0);
+  });
+});
+
+describe("リレー構成と死んだリレーの許容（#565）", () => {
+  const ev = { id: "d".repeat(64), pubkey: PUBKEY, created_at: 1700000000, kind: 1, tags: [], content: "x", sig: "" };
+
+  beforeEach(() => {
+    querySyncMock.mockReset();
+    publishMock.mockReset();
+  });
+
+  it("GENERAL_RELAYS に実データを持つリレーを含み、search 専用リレーは含まない", () => {
+    for (const r of ["wss://nostr.mom", "wss://nostr.oxtr.dev", "wss://yabu.me", "wss://relay.nostr.wirednet.jp", "wss://nos.lol", "wss://relay.damus.io"]) {
+      expect(GENERAL_RELAYS).toContain(r);
+    }
+    for (const r of SEARCH_RELAYS) expect(GENERAL_RELAYS).not.toContain(r);
+  });
+
+  it("publish は RELAYS 全体（新リレー含む）へ送り、1本でも OK なら死んだリレーがあっても成功する", async () => {
+    publishMock.mockReturnValue([Promise.reject(new Error("503")), Promise.resolve("ok"), Promise.reject(new Error("closed"))]);
+    await expect(publishEvent(ev)).resolves.toBeUndefined();
+    expect(publishMock.mock.calls[0]![0]).toEqual(RELAYS);
+    expect(RELAYS).toEqual(expect.arrayContaining([...GENERAL_RELAYS, ...SEARCH_RELAYS]));
+  });
+
+  it("confirmEventStored は GENERAL_RELAYS 全体を maxWait 付きで問い合わせる（死んだリレーでも maxWait で打ち切る）", async () => {
+    querySyncMock.mockResolvedValue([ev]);
+    await expect(confirmEventStored(ev.id)).resolves.toBe(true);
+    expect(querySyncMock.mock.calls[0]![0]).toEqual([...GENERAL_RELAYS]);
+    expect(querySyncMock.mock.calls[0]![2]).toEqual({ maxWait: 4000 });
+  });
+
+  it("みんなの植物: search リレーには search 付きのフィルタだけを送り、#t のみは送らない", async () => {
+    querySyncMock.mockResolvedValue([]);
+    await fetchDiscoverFiltered({ tags: [] });
+    for (const c of querySyncMock.mock.calls) {
+      if (c[0].some((r: string) => (SEARCH_RELAYS as readonly string[]).includes(r))) {
+        expect(c[1].search).toBeTruthy();
+      }
+    }
   });
 });

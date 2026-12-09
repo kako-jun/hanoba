@@ -4,7 +4,20 @@
 export const SEARCH_RELAYS = ["wss://search.nos.today"] as const;
 
 /** 一般の publish / subscribe 用リレー。 */
-export const GENERAL_RELAYS = ["wss://relay.damus.io", "wss://nos.lol"] as const;
+export const GENERAL_RELAYS = [
+  "wss://relay.damus.io",
+  "wss://nos.lol",
+  "wss://nostr.mom",
+  "wss://nostr.oxtr.dev",
+  "wss://yabu.me",
+  "wss://relay.nostr.wirednet.jp",
+] as const;
+
+/**
+ * nevent（共有リンク）に添えるリレーヒント。実データがあり安定して引けるリレーを選ぶ
+ * （GENERAL_RELAYS の先頭は damus が 503・nos.lol は投稿が少なく、ヒントに向かない。#565）。
+ */
+export const HINT_RELAYS = ["wss://nostr.mom", "wss://yabu.me"] as const satisfies readonly (typeof GENERAL_RELAYS)[number][];
 
 /** 全リレー（検索＋一般）。publish はここ全体へ送る。 */
 export const RELAYS = [...SEARCH_RELAYS, ...GENERAL_RELAYS];
