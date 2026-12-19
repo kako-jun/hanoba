@@ -293,6 +293,8 @@ export const zh: Partial<Record<MessageKey, string>> = {
   "account.name.edit.save": "保存",
   "account.name.edit.hint": "设置用户名后，你就不只是浏览，还能发布。",
   "account.name.edit.haveAccount": "已经有账号了？",
+  "account.name.edit.newAccountNotice":
+    "如果你以前用过这个应用，请先通过“已经有账号了？”输入你的 nsec。只设置用户名就继续的话，会创建一个新账号。",
   "account.name.set": "设置用户名",
   "account.name.change": "更改用户名",
   "account.name.changeAccount": "切换账号",

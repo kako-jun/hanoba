@@ -344,6 +344,8 @@ export const ja = {
   "account.name.edit.hint":
     "ハンドルネームを決めると、見るだけでなく投稿できます。",
   "account.name.edit.haveAccount": "すでにアカウントをお持ちですか？",
+  "account.name.edit.newAccountNotice":
+    "以前このアプリを使っていた人は、先に「すでにアカウントをお持ちですか？」から nsec を入れてください。名前だけ決めて進むと、新しいアカウントになります。",
   "account.name.set": "ハンドルネームを設定",
   "account.name.change": "ハンドルネームを変更",
   "account.name.changeAccount": "アカウントを変更",

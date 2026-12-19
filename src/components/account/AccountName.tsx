@@ -179,6 +179,9 @@ export default function AccountName({ onChange, promptLabel, bare = false }: Pro
           </button>
         </div>
         <p className="text-xs text-ha-ink/55">{t("account.name.edit.hint")}</p>
+        {name === null && (
+          <p className="text-xs text-ha-ink/55">{t("account.name.edit.newAccountNotice")}</p>
+        )}
         <button
           type="button"
           onClick={() => {
