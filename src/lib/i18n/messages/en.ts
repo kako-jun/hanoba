@@ -302,6 +302,8 @@ export const en: Partial<Record<MessageKey, string>> = {
   "account.name.edit.save": "Save",
   "account.name.edit.hint": "Set a handle and you can post, not just browse.",
   "account.name.edit.haveAccount": "Already have an account?",
+  "account.name.edit.newAccountNotice":
+    "If you used this app before, enter your nsec first via “Already have an account?”. If you only pick a name and continue, you will get a new account.",
   "account.name.set": "Set a handle",
   "account.name.change": "Change handle",
   "account.name.changeAccount": "Change account",

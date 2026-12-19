@@ -306,6 +306,8 @@ export const es: Partial<Record<MessageKey, string>> = {
   "account.name.edit.hint":
     "Define un nombre de usuario y podrás publicar, no solo explorar.",
   "account.name.edit.haveAccount": "¿Ya tienes una cuenta?",
+  "account.name.edit.newAccountNotice":
+    "Si ya usabas esta aplicación, primero introduce tu nsec desde «¿Ya tienes una cuenta?». Si solo eliges un nombre y continúas, se creará una cuenta nueva.",
   "account.name.set": "Definir un nombre de usuario",
   "account.name.change": "Cambiar el nombre de usuario",
   "account.name.changeAccount": "Cambiar de cuenta",

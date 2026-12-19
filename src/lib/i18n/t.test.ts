@@ -168,3 +168,34 @@ describe("nav.gazette と cityHall.map.civic.2.label の命名統一（#164）",
     expect(t(locale, "nav.gazette")).toBe(t(locale, "cityHall.map.civic.2.label"));
   });
 });
+
+describe("account.name.edit.newAccountNotice（#572）", () => {
+  const KEY = "account.name.edit.newAccountNotice" as const;
+  const dicts = { ja, en, es, zh };
+  const locales = ["ja", "en", "es", "zh"] as const;
+
+  it("【i18n】4言語すべてに存在し空でない", () => {
+    for (const l of locales) {
+      expect(dicts[l][KEY], l).toBeTruthy();
+      expect(dicts[l][KEY]?.trim(), l).not.toBe("");
+    }
+  });
+
+  it("【i18n】各言語の注意文が同じ言語の haveAccount ボタン文言をそのまま含む", () => {
+    for (const l of locales) {
+      expect(t(l, KEY), l).toContain(t(l, "account.name.edit.haveAccount"));
+    }
+  });
+
+  it("【i18n】en/es/zh は ja にフォールバックせず各言語の値を返す", () => {
+    for (const l of ["en", "es", "zh"] as const) {
+      expect(t(l, KEY), l).toBe(dicts[l][KEY]);
+      expect(t(l, KEY), l).not.toBe(ja[KEY]);
+    }
+  });
+
+  it("【i18n】4言語の注意文は互いに異なる（未翻訳の流用を検知）", () => {
+    const texts = locales.map((l) => t(l, KEY));
+    expect(new Set(texts).size).toBe(4);
+  });
+});
