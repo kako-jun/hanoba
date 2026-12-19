@@ -180,4 +180,108 @@ describe("AccountName（#92 ハンドルネーム表記＋クリアボタン）"
     expect(fetchMyProfileResilient).toHaveBeenCalled();
     reload.mockRestore();
   });
+  // #572: 名前未設定の登録画面だけに出る「新規アカウントになる」注意文。
+  describe("新規アカウントの注意文（#572）", () => {
+    const NOTICE =
+      "以前このアプリを使っていた人は、先に「すでにアカウントをお持ちですか？」から nsec を入れてください。名前だけ決めて進むと、新しいアカウントになります。";
+    const HAVE_ACCOUNT = "すでにアカウントをお持ちですか？";
+
+    it("【正常】未設定で edit が出ているとき注意文が表示される", () => {
+      render(<AccountName />);
+      expect(screen.getByText(NOTICE)).toBeInTheDocument();
+    });
+
+    it("【同値】保存値が空文字でも未設定扱いで edit に注意文が出る", async () => {
+      seedAppStorage({ name: "" });
+      render(<AccountName />);
+      expect(await screen.findByText(NOTICE)).toBeInTheDocument();
+    });
+
+    it("【異常】設定済みで「ハンドルネームを変更」から edit に入っても注意文は出ない", async () => {
+      seedAppStorage({ name: "アガベ太郎" });
+      const user = userEvent.setup();
+      render(<AccountName />);
+      await user.click(screen.getByRole("button", { name: "ハンドルネームを変更" }));
+      expect(screen.getByLabelText("ハンドルネーム")).toBeInTheDocument();
+      expect(screen.queryByText(NOTICE)).toBeNull();
+    });
+
+    it("【遷移】未設定 edit から import に入ると注意文は出ない", async () => {
+      const user = userEvent.setup();
+      render(<AccountName />);
+      await user.click(screen.getByRole("button", { name: HAVE_ACCOUNT }));
+      expect(screen.getByLabelText("nsec 秘密鍵")).toBeInTheDocument();
+      expect(screen.queryByText(NOTICE)).toBeNull();
+    });
+
+    it("【遷移】未設定 import で「やめる」を押して edit に戻ると注意文が出る", async () => {
+      const user = userEvent.setup();
+      render(<AccountName />);
+      await user.click(screen.getByRole("button", { name: HAVE_ACCOUNT }));
+      await user.click(screen.getByRole("button", { name: "やめる" }));
+      expect(screen.getByLabelText("ハンドルネーム")).toBeInTheDocument();
+      expect(screen.getByText(NOTICE)).toBeInTheDocument();
+    });
+
+    it("【遷移】設定済みの import で「やめる」を押すと display に戻り注意文は出ない", async () => {
+      seedAppStorage({ name: "アガベ太郎" });
+      const user = userEvent.setup();
+      render(<AccountName />);
+      await user.click(screen.getByRole("button", { name: "アカウントを変更" }));
+      await user.click(screen.getByRole("button", { name: "やめる" }));
+      expect(screen.getByText("アガベ太郎")).toBeInTheDocument();
+      expect(screen.queryByText(NOTICE)).toBeNull();
+    });
+
+    it("【遷移】未設定 edit で名前を保存すると display になり注意文が消える", async () => {
+      const user = userEvent.setup();
+      render(<AccountName />);
+      await user.type(screen.getByLabelText("ハンドルネーム"), "新太郎");
+      await user.click(screen.getByRole("button", { name: "保存" }));
+      expect(screen.getByText("新太郎")).toBeInTheDocument();
+      expect(screen.queryByText(NOTICE)).toBeNull();
+    });
+
+    it("【遷移】保存後に「ハンドルネームを変更」で edit に入っても注意文は出ない", async () => {
+      const user = userEvent.setup();
+      render(<AccountName />);
+      await user.type(screen.getByLabelText("ハンドルネーム"), "新太郎");
+      await user.click(screen.getByRole("button", { name: "保存" }));
+      await user.click(screen.getByRole("button", { name: "ハンドルネームを変更" }));
+      expect(screen.getByLabelText("ハンドルネーム")).toBeInTheDocument();
+      expect(screen.queryByText(NOTICE)).toBeNull();
+    });
+
+    it("【境界】空白のみで保存を押しても保存されず edit のまま注意文が残る", async () => {
+      const user = userEvent.setup();
+      render(<AccountName />);
+      await user.type(screen.getByLabelText("ハンドルネーム"), "   ");
+      await user.click(screen.getByRole("button", { name: "保存" }));
+      expect(saveDisplayName).not.toHaveBeenCalled();
+      expect(screen.getByLabelText("ハンドルネーム")).toBeInTheDocument();
+      expect(screen.getByText(NOTICE)).toBeInTheDocument();
+    });
+
+    it("【順序】注意文は既存 hint の直後・「すでにアカウントをお持ちですか？」ボタンの前に並ぶ", () => {
+      render(<AccountName />);
+      const hint = screen.getByText("ハンドルネームを決めると、見るだけでなく投稿できます。");
+      const notice = screen.getByText(NOTICE);
+      const button = screen.getByRole("button", { name: HAVE_ACCOUNT });
+      expect(hint.nextElementSibling).toBe(notice);
+      expect(notice.nextElementSibling).toBe(button);
+    });
+
+    it("【console】未設定 edit の描画中に console.error / console.warn が呼ばれない", () => {
+      const err = vi.spyOn(console, "error").mockImplementation(() => {});
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      try {
+        render(<AccountName />);
+        expect(err).not.toHaveBeenCalled();
+        expect(warn).not.toHaveBeenCalled();
+      } finally {
+        err.mockRestore();
+        warn.mockRestore();
+      }
+    });
+  });
 });
