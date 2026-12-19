@@ -1,6 +1,7 @@
 import { seedAppStorage, readAppStorage } from "../../lib/storage/appStorage.testutil.ts";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { t } from "../../lib/i18n/t.ts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // ネットワークはモック境界で止める（実 relay を呼ばない）。
@@ -182,8 +183,7 @@ describe("AccountName（#92 ハンドルネーム表記＋クリアボタン）"
   });
   // #572: 名前未設定の登録画面だけに出る「新規アカウントになる」注意文。
   describe("新規アカウントの注意文（#572）", () => {
-    const NOTICE =
-      "以前このアプリを使っていた人は、先に「すでにアカウントをお持ちですか？」から nsec を入れてください。名前だけ決めて進むと、新しいアカウントになります。";
+    const NOTICE = t("ja", "account.name.edit.newAccountNotice");
     const HAVE_ACCOUNT = "すでにアカウントをお持ちですか？";
 
     it("【正常】未設定で edit が出ているとき注意文が表示される", () => {
